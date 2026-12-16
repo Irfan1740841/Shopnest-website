@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ShopNest — Shopping & Social</title>
+<style>
+:root{
+  --pink:#f43397;--pink-dark:#d91f80;--insta-grad:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+  --ink:#25212a;--muted:#777;--line:#eee;--bg:#f7f7f8;
+  --dark-bg:#0d0e12;--panel:#16181f;--card:#1f222c;--card-2:#282c38;--border:#2e3240;--text:#f5f6fa;--sub:#9ca3af;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+
+/* ---------- STOREFRONT (DISGUISE) ---------- */
+header{background:#fff;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.top{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800;color:var(--pink);letter-spacing:-0.8px}
+.search{flex:1;min-width:180px;padding:11px 14px;border:1px solid #ddd;border-radius:8px;background:#fafafa;outline:none;font-size:14px}
+.search:focus{border-color:var(--pink)}
+nav{display:flex;gap:16px;font-size:14px;color:#555}
+nav a{color:inherit;text-decoration:none}
+.hero{max-width:1100px;margin:16px auto;padding:24px 20px;background:linear-gradient(110deg,#ffe3f1,#fff 60%,#fce9f5);border-radius:14px}
+.hero h1{margin:0 0 8px;font-size:clamp(22px,4vw,36px)}
+.hero p{margin:0;color:#6b5964;font-size:14px}
+.wrap{max-width:1100px;margin:16px auto;padding:0 16px}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.chip{border:1px solid #e6dce2;background:white;padding:8px 14px;border-radius:20px;cursor:pointer;font-size:13px;transition:.15s}
+.chip.active,.chip:hover{background:var(--pink);color:#fff;border-color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.product{background:white;border:1px solid #eee;border-radius:10px;overflow:hidden;cursor:pointer;transition:.15s}
+.product:hover{transform:translateY(-2px);box-shadow:0 5px 18px #0000000c}
+.pic{height:160px;display:block;background:linear-gradient(145deg,#fff0f7,#f5f2ff);overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.product .info{padding:11px}
+.name{font-size:14px;min-height:34px}
+.price{font-weight:700;margin:6px 0;color:var(--pink);font-size:13px}
+.hint{font-size:11px;color:#777}
+footer{margin-top:32px;background:#fff;border-top:1px solid #eee;padding:24px 16px;text-align:center;color:#666;font-size:14px}
+footer button{border:0;background:none;color:var(--pink);font-weight:700;text-decoration:underline;cursor:pointer;font-size:14px}
+
+/* ---------- SOCIAL LOUNGE APP ---------- */
+.screen{display:none;min-height:100vh;background:var(--dark-bg);color:var(--text)}
+.screen.active{display:block}
+.app-shell{max-width:640px;margin:0 auto;min-height:100vh;background:var(--panel);border-left:1px solid var(--border);border-right:1px solid var(--border);display:flex;flex-direction:column;padding-bottom:68px}
+.app-top{position:sticky;top:0;z-index:10;background:rgba(22,24,31,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.insta-brand{font-size:21px;font-weight:800;background:var(--insta-grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-0.5px}
+.app-body{padding:14px;flex:1}
+
+/* Bottom Navigation Bar (Instagram Style) */
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:640px;background:rgba(22,24,31,.98);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 4px;z-index:20}
+.nav-btn{background:none;border:0;color:var(--sub);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;cursor:pointer;padding:4px 10px;border-radius:10px;position:relative;font-weight:600}
+.nav-btn span.ico{font-size:20px;line-height:1}
+.nav-btn.active{color:#fff}
+.nav-btn.active span.ico{transform:scale(1.08)}
+.nav-badge{position:absolute;top:0;right:4px;background:#ef4444;color:#fff;font-size:10px;padding:1px 5px;border-radius:99px;font-weight:700}
+
+/* Common UI */
+.panel-box{max-width:440px;margin:30px auto;background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px}
+.sub{color:var(--sub);font-size:13px;line-height:1.45}
+input,textarea,select{width:100%;padding:11px 12px;margin:6px 0;border:1px solid #353949;border-radius:10px;background:#101218;color:#fff;font-family:inherit;font-size:14px;outline:none}
+input:focus,textarea:focus{border-color:var(--pink)}
+textarea{resize:vertical;min-height:66px}
+.btn{padding:10px 15px;border:0;border-radius:10px;background:var(--pink);color:#fff;font-weight:700;cursor:pointer;font-size:13px;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:var(--pink-dark)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.insta{background:var(--insta-grad)}
+.btn.secondary{background:var(--card-2);color:#e5e7eb}
+.btn.secondary:hover{background:#343949}
+.btn.small{padding:6px 11px;font-size:12px;border-radius:8px}
+.btn.danger{background:#dc2626}
+.btn.success{background:#16a34a}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--card-2);display:grid;place-items:center;font-size:19px;flex-shrink:0;border:1px solid #3a3f52}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:14px}
+
+/* Stories Bar */
+.stories-strip{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:12px;border-bottom:1px solid var(--border)}
+.stories-strip::-webkit-scrollbar{display:none}
+.story-pill{min-width:72px;text-align:center;font-size:11px;cursor:pointer;color:#e5e7eb}
+.story-ring{width:62px;height:62px;border-radius:50%;padding:2.5px;background:var(--insta-grad);margin:0 auto 5px;display:grid;place-items:center}
+.story-ring.seen{background:#4b5563}
+.story-ring.add-ring{background:var(--card-2);border:2px dashed var(--pink)}
+.story-inner{width:100%;height:100%;border-radius:50%;background:var(--panel);display:grid;place-items:center;font-size:25px;overflow:hidden;border:2px solid var(--panel)}
+.story-inner img{width:100%;height:100%;object-fit:cover}
+
+/* Feed Posts */
+.post-card{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:16px;overflow:hidden}
+.post-header{padding:11px 14px;display:flex;align-items:center;justify-content:space-between}
+.post-media{position:relative;background:#0b0c10;display:flex;align-items:center;justify-content:center;user-select:none}
+.post-media img{width:100%;max-height:430px;object-fit:cover;display:block}
+.post-emoji-art{height:180px;width:100%;display:grid;place-items:center;font-size:66px;background:linear-gradient(135deg,#252836,#171923)}
+.heart-burst{position:absolute;font-size:74px;pointer-events:none;animation:popHeart .75s ease forwards;filter:drop-shadow(0 4px 14px rgba(0,0,0,.5))}
+@keyframes popHeart{
+  0%{transform:scale(0.2);opacity:0}
+  40%{transform:scale(1.25);opacity:1}
+  80%{transform:scale(0.95);opacity:1}
+  100%{transform:scale(1.1);opacity:0}
+}
+.post-body{padding:11px 14px}
+.action-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.action-left{display:flex;gap:14px;align-items:center}
+.ico-btn{background:none;border:0;color:#f3f4f6;font-size:20px;cursor:pointer;padding:2px;display:inline-flex;align-items:center;gap:5px}
+.ico-btn span{font-size:13px;font-weight:600}
+.ico-btn.liked{color:#f43f5e}
+.caption{font-size:14px;line-height:1.45;margin:4px 0 8px;word-break:break-word}
+.cmt-list{margin-top:8px;padding-top:8px;border-top:1px solid #2d3140}
+.cmt-row{font-size:13px;margin-bottom:5px;line-height:1.35;word-break:break-word}
+.cmt-input{display:flex;gap:6px;margin-top:8px}
+.cmt-input input{margin:0;padding:8px 11px;font-size:13px;border-radius:20px}
+
+/* Reels */
+.reel-card{background:#090a0e;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:18px;position:relative}
+.reel-stage{position:relative;width:100%;height:460px;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.reel-stage video,.reel-stage img{width:100%;height:100%;object-fit:cover;display:block}
+.reel-kenburns{animation:kenBurns 8s ease-in-out infinite alternate}
+@keyframes kenBurns{0%{transform:scale(1)}100%{transform:scale(1.12)}}
+.reel-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.15) 45%,rgba(0,0,0,.35) 100%);display:flex;flex-direction:column;justify-content:space-between;padding:14px;pointer-events:none}
+.reel-overlay *{pointer-events:auto}
+.reel-side{position:absolute;right:12px;bottom:76px;display:flex;flex-direction:column;gap:14px;align-items:center;z-index:3}
+.reel-side-btn{background:rgba(20,22,30,.65);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.15);color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:19px;cursor:pointer}
+.reel-side-label{font-size:11px;font-weight:700;text-align:center;margin-top:2px;text-shadow:0 1px 4px #000}
+.music-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);padding:4px 10px;border-radius:99px;font-size:11px;margin-top:6px}
+
+/* Friends & Requests */
+.friend-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:9px}
+.dot{width:9px;height:9px;border-radius:50%;background:#6b7280;display:inline-block;margin-right:5px}
+.dot.online{background:#22c55e}
+
+/* Direct Messages (Instagram DM) */
+.dm-shell{display:flex;flex-direction:column;height:calc(100vh - 140px);min-height:420px;background:#111319;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.dm-header{background:var(--card);padding:11px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.dm-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:78%;padding:9px 13px;border-radius:18px;font-size:14px;line-height:1.4;word-break:break-word;position:relative}
+.bubble.me{align-self:flex-end;background:linear-gradient(135deg,#ec4899,#8b5cf6);color:#fff;border-bottom-right-radius:4px}
+.bubble.them{align-self:flex-start;background:var(--card-2);color:#f3f4f6;border-bottom-left-radius:4px}
+.bubble img{max-width:100%;max-height:230px;border-radius:12px;display:block;margin-bottom:5px;cursor:pointer}
+.shared-embed{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px;margin-bottom:5px;cursor:pointer}
+.shared-embed img{max-height:130px;width:100%;object-fit:cover;border-radius:7px;margin-bottom:5px}
+.reply-quote{font-size:11px;background:rgba(0,0,0,.25);border-left:3px solid #fff;padding:4px 8px;border-radius:5px;margin-bottom:5px;opacity:.9}
+.bubble-meta{font-size:10px;opacity:.85;margin-top:4px;display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.seen-tag{color:#38bdf8;font-weight:700}
+.react-strip{display:flex;gap:4px;margin-top:3px;font-size:13px}
+.dm-tools{display:flex;gap:6px;padding:9px 10px;background:var(--card);border-top:1px solid var(--border);align-items:center}
+.dm-tools input[type="text"]{margin:0;flex:1;border-radius:20px;padding:9px 14px}
+.tool-icon{width:38px;height:38px;border-radius:50%;background:var(--card-2);border:0;color:#fff;font-size:17px;display:grid;place-items:center;cursor:pointer;flex-shrink:0}
+.tool-icon:hover{background:#3a3f52}
+
+/* Modals (Story Viewer, Silent Camera, Share Sheet) */
+.modal-backdrop{position:fixed;inset:0;background:rgba(6,7,11,.92);z-index:60;display:none;align-items:center;justify-content:center;padding:14px}
+.modal-backdrop.open{display:flex}
+.modal-card{width:100%;max-width:410px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:16px;position:relative;overflow:hidden}
+
+.story-viewer-card{width:100%;max-width:400px;min-height:510px;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid #3c3d4d;position:relative}
+.progress-track{height:3.5px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.progress-bar{height:100%;background:#fff;width:0%;transition:width .1s linear}
+.story-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 6px}
+.story-center img{max-width:100%;max-height:310px;border-radius:12px;margin-bottom:12px}
+.story-text-big{font-size:19px;font-weight:700;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.55);word-break:break-word}
+
+/* Camera Preview */
+.cam-frame{width:100%;height:340px;background:#000;border-radius:14px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center}
+.cam-frame video,.cam-frame img{width:100%;height:100%;object-fit:cover}
+.silent-pill{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.65);color:#4ade80;font-size:11px;padding:4px 9px;border-radius:99px;font-weight:700}
+
+.preview-thumb{position:relative;display:inline-block;margin-top:8px}
+.preview-thumb img{max-height:110px;border-radius:10px;border:1px solid #444;display:block}
+.preview-thumb button{position:absolute;top:4px;right:4px;background:#000c;color:#fff;border:0;border-radius:50%;width:22px;height:22px;cursor:pointer}
+
+.emoji-strip{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.e-pill{background:#12141c;border:1px solid #353949;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:16px;color:#fff}
+.e-pill.active{border-color:var(--pink);background:#2e1726}
+
+@media(max-width:600px){
+  nav{width:100%;justify-content:space-between}
+  .hero{margin:12px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pic{height:140px}
+  .app-shell{border-left:0;border-right:0}
+  .reel-stage{height:410px}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. PUBLIC SHOPNEST STOREFRONT ==================== -->
+<header id="shopHeader">
+  <div class="top">
+    <div class="logo">ShopNest</div>
+    <input class="search" id="search" placeholder="Search products…" oninput="filterProducts()">
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#products">Categories</a>
+      <a href="#footer">Help</a>
+    </nav>
+  </div>
+</header>
+
+<main id="shop">
+  <section class="hero" id="home">
+    <h1>Everyday finds. Lovely prices.</h1>
+    <p>Discover fashion, accessories and home essentials. Product taps open Meesho search results.</p>
+  </section>
+  <div class="wrap" id="products">
+    <div class="categories" id="catChips">
+      <button class="chip active" onclick="choose('All',this)">All</button>
+      <button class="chip" onclick="choose('Fashion',this)">Fashion</button>
+      <button class="chip" onclick="choose('Jewellery',this)">Jewellery</button>
+      <button class="chip" onclick="choose('Home',this)">Home</button>
+      <button class="chip" onclick="choose('Beauty',this)">Beauty</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <footer id="footer">
+    Need help? <button onclick="enterLounge()">Contact Us</button>
+    <div style="margin-top:10px">ShopNest shopping • Social Lounge is a separate community feature</div>
+  </footer>
+</main>
+
+<!-- ==================== 2. LOGIN / SIGNUP SCREEN ==================== -->
+<section class="screen" id="login">
+  <div class="panel-box">
+    <div class="insta-brand">ShopNest / InstaLounge</div>
+    <h2 style="margin:8px 0 6px">Sign in to InstaLounge</h2>
+    <p class="sub">Apna username aur password banakar friends add karein, reels, stories, silent camera snaps aur real-time chat enjoy karein.</p>
+    <input id="username" placeholder="Username (e.g. irfan_01)" autocomplete="username">
+    <input id="password" type="password" placeholder="Password (min 6 characters)" autocomplete="current-password">
+    <div class="row" style="margin-top:10px">
+      <button class="btn insta" onclick="login()">Login</button>
+      <button class="btn secondary" onclick="createAccount()">Create Account</button>
+      <button class="btn secondary" onclick="backHome()">Back to Shop</button>
+    </div>
+    <p id="loginMsg" class="sub" style="color:#f472b6;margin-top:10px"></p>
+  </div>
+</section>
+
+<!-- ==================== 3. FULL INSTAGRAM-STYLE SOCIAL APP ==================== -->
+<section class="screen" id="social">
+  <div class="app-shell">
+    <div class="app-top">
+      <div class="row" style="gap:8px">
+        <span class="insta-brand">InstaLounge</span>
+        <span class="sub" id="topUserHandle" style="font-size:12px"></span>
+      </div>
+      <div class="row">
+        <button class="btn secondary small" onclick="backHome()" title="Quick return to ShopNest">🛍️ Shop</button>
+        <button class="btn secondary small" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="app-body" id="appContent"></div>
+
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-btn active" id="nav-feed" onclick="switchTab('feed')">
+        <span class="ico">🏠</span><span>Home</span>
+      </button>
+      <button class="nav-btn" id="nav-reels" onclick="switchTab('reels')">
+        <span class="ico">🎬</span><span>Reels</span>
+      </button>
+      <button class="nav-btn" id="nav-friends" onclick="switchTab('friends')">
+        <span class="ico">👥</span><span>Friends</span>
+        <span class="nav-badge" id="reqBadge" style="display:none">0</span>
+      </button>
+      <button class="nav-btn" id="nav-messages" onclick="switchTab('messages')">
+        <span class="ico">💬</span><span>Chats</span>
+        <span class="nav-badge" id="dmBadge" style="display:none">0</span>
+      </button>
+      <button class="nav-btn" id="nav-profile" onclick="switchTab('profile')">
+        <span class="ico">👤</span><span>Profile</span>
+      </button>
+    </nav>
+  </div>
+</section>
+
+<!-- ==================== 4. MODALS ==================== -->
+
+<!-- Story Viewer Modal -->
+<div class="modal-backdrop" id="storyModal" onclick="if(event.target===this)closeStoryModal()">
+  <div class="story-viewer-card" id="storyViewerCard">
+    <div>
+      <div class="progress-track"><div class="progress-bar" id="storyProgBar"></div></div>
+      <div class="between">
+        <div class="row" style="gap:8px">
+          <div class="avatar" id="svAvatar" style="width:34px;height:34px;font-size:17px"></div>
+          <div>
+            <div style="font-weight:700;font-size:14px" id="svUser"></div>
+            <div style="font-size:11px;opacity:.85" id="svTime"></div>
+          </div>
+        </div>
+        <button class="btn secondary small" onclick="closeStoryModal()">✕</button>
+      </div>
+    </div>
+
+    <div class="story-center" id="svBody"></div>
+
+    <div>
+      <div id="svReplyBox" style="margin-bottom:8px"></div>
+      <div class="between">
+        <button class="btn secondary small" onclick="stepStory(-1)">‹ Prev</button>
+        <button class="btn secondary small" id="svSeenBtn" onclick="toggleSeenList()" style="display:none">👁️ Seen by 0</button>
+        <button class="btn secondary small" onclick="stepStory(1)">Next ›</button>
+      </div>
+      <div id="svSeenDrawer" style="display:none;margin-top:8px;background:rgba(0,0,0,.78);border-radius:10px;padding:10px;max-height:130px;overflow-y:auto;font-size:12px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Silent In-App Camera Modal (No Voice / audio: false) -->
+<div class="modal-backdrop" id="cameraModal" onclick="if(event.target===this)closeCameraModal()">
+  <div class="modal-card">
+    <div class="between" style="margin-bottom:10px">
+      <b>📸 Silent Camera (No Voice)</b>
+      <button class="btn secondary small" onclick="closeCameraModal()">✕</button>
+    </div>
+    <div class="cam-frame">
+      <span class="silent-pill">🔇 Mic Off • Photo Only</span>
+      <video id="camVideo" autoplay playsinline muted></video>
+      <img id="camSnapPreview" style="display:none" alt="Captured snap">
+    </div>
+    <p id="camStatusMsg" class="sub" style="margin:8px 0"></p>
+    <div class="between" id="camLiveControls">
+      <button class="btn secondary" onclick="flipCamera()">🔄 Flip</button>
+      <button class="btn insta" onclick="captureSilentSnap()">⚪ Capture Photo</button>
+      <label class="btn secondary" style="cursor:pointer">
+        📁 Gallery
+        <input type="file" accept="image/*" capture="environment" style="display:none" onchange="fallbackCamFile(this)">
+      </label>
+    </div>
+    <div class="between" id="camConfirmControls" style="display:none">
+      <button class="btn secondary" onclick="retakeSilentSnap()">↺ Retake</button>
+      <button class="btn success" onclick="confirmSilentSnap()">✓ Use Photo</button>
+    </div>
+  </div>
+</div>
+
+<!-- Share Post/Reel to Friend Modal -->
+<div class="modal-backdrop" id="shareModal" onclick="if(event.target===this)closeShareModal()">
+  <div class="modal-card">
+    <div class="between" style="margin-bottom:8px">
+      <b>↗ Send to a Friend</b>
+      <button class="btn secondary small" onclick="closeShareModal()">✕</button>
+    </div>
+    <p class="sub" id="sharePreviewLabel"></p>
+    <div id="shareFriendList" style="max-height:260px;overflow-y:auto;margin-top:8px"></div>
+  </div>
+</div>
+
+<!-- Create Story Modal -->
+<div class="modal-backdrop" id="createStoryModal" onclick="if(event.target===this)closeCreateStoryModal()">
+  <div class="modal-card">
+    <div class="between" style="margin-bottom:8px">
+      <b>➕ Add to Your Story (24h)</b>
+      <button class="btn secondary small" onclick="closeCreateStoryModal()">✕</button>
+    </div>
+    <input id="newStoryCaption" placeholder="Story caption likhein…">
+    <div class="row" style="margin:6px 0">
+      <button class="btn secondary small" onclick="openSilentCamera('story')">📸 Silent Camera</button>
+      <label class="btn secondary small" style="cursor:pointer">
+        🖼️ Gallery Photo
+        <input type="file" accept="image/*" style="display:none" onchange="pickStoryFile(this)">
+      </label>
+      <select id="newStoryBg" style="width:auto;margin:0;padding:6px 10px">
+        <option value="0">Insta Sunset</option>
+        <option value="1">Ocean Blue</option>
+        <option value="2">Royal Purple</option>
+        <option value="3">Emerald Dark</option>
+      </select>
+    </div>
+    <div id="newStoryPreview"></div>
+    <button class="btn insta" style="width:100%;margin-top:10px" id="publishStoryBtn" onclick="publishStory()">Share Story</button>
+  </div>
+</div>
+
+<!-- Create Reel Modal -->
+<div class="modal-backdrop" id="createReelModal" onclick="if(event.target===this)closeCreateReelModal()">
+  <div class="modal-card">
+    <div class="between" style="margin-bottom:8px">
+      <b>🎬 Create New Reel</b>
+      <button class="btn secondary small" onclick="closeCreateReelModal()">✕</button>
+    </div>
+    <p class="sub">Short video clip (max 2.2 MB) ya 1-3 photos se animated Reel banayein.</p>
+    <input id="newReelCaption" placeholder="Reel caption & hashtags (#vibes #trending)…">
+    <input id="newReelAudio" placeholder="Audio / Vibe tag (e.g. Original Audio • Lo-fi Beat)">
+    <div class="row" style="margin:6px 0">
+      <label class="btn secondary small" style="cursor:pointer">
+        🎥 Pick Video
+        <input type="file" id="reelVideoInput" accept="video/*" style="display:none" onchange="pickReelVideo(this)">
+      </label>
+      <label class="btn secondary small" style="cursor:pointer">
+        🖼️ Pick Photos (1-3)
+        <input type="file" id="reelPhotosInput" accept="image/*" multiple style="display:none" onchange="pickReelPhotos(this)">
+      </label>
+    </div>
+    <div id="reelMediaPreview" class="sub" style="margin-top:6px"></div>
+    <button class="btn insta" style="width:100%;margin-top:10px" id="publishReelBtn" onclick="publishReel()">Post Reel</button>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+/* ==================== FIREBASE CONFIG ==================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyALm9pEr5qfEci-T_9U4OBh2varWO6MmPE",
+  authDomain: "shopnest-social.firebaseapp.com",
+  databaseURL: "https://shopnest-social-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "shopnest-social",
+  storageBucket: "shopnest-social.firebasestorage.app",
+  messagingSenderId: "1011996513584",
+  appId: "1:1011996513584:web:49b766f5f6bb1466a9a4f5",
+  measurementId: "G-2R26GDWP6T"
+};
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+
+/* ==================== 1. STOREFRONT LOGIC ==================== */
+const products = [
+  {name:"Women's printed kurti",cat:"Fashion",emoji:"👗",q:"women printed kurti",img:"https://www.gillkart.com/cdn/shop/files/titsn_512_1bbb4690-9e17-43b0-ab5e-a964ca9f2bda.webp?v=1732284897"},
+  {name:"Elegant earrings",cat:"Jewellery",emoji:"💎",q:"fashion earrings",img:"https://imgmediagumlet.lbb.in/media/2026/02/699ff839a8b439526b63637a_1772091449522.jpg"},
+  {name:"Casual sneakers",cat:"Fashion",emoji:"👟",q:"casual sneakers",img:"https://d11ovvaxdf1k5p.cloudfront.net/Defining_Product_Photography_515ad4efe9.jpg"},
+  {name:"Decorative cushion set",cat:"Home",emoji:"🛋️",q:"decorative cushion covers",img:"https://imgmedia.lbb.in/media/2022/11/637776f893e4452d0b9ae6b9_1668773624253.jpg"},
+  {name:"Beauty makeup kit",cat:"Beauty",emoji:"💄",q:"makeup kit",img:"https://static.toiimg.com/thumb/msid-131164502%2Cwidth-1280%2Cheight-720%2Cresizemode-6%2Coverlay-toi%2Cpt-32%2Cy_pad-600/photo.jpg"},
+  {name:"Handbag for daily use",cat:"Fashion",emoji:"👜",q:"women handbag",img:"https://www.prishastyles.in/cdn/shop/files/20_1.png?v=1754138499"},
+  {name:"Bangle set",cat:"Jewellery",emoji:"💫",q:"bangle set",img:"https://i.pinimg.com/736x/0f/e7/4c/0fe74cb367e6c19dba6ff20d3502a8f7.jpg"},
+  {name:"Kitchen storage jars",cat:"Home",emoji:"🏡",q:"kitchen storage jars",img:"https://www.bringitonline.in/uploads/2/2/4/5/22456530/product-photography-online-store-delhi-ncr-mumbai-product-photography-online-store-india-onp_orig.png"},
+  {name:"Women's sandals",cat:"Fashion",emoji:"🩴",q:"women sandals",img:"https://imgmediagumlet.lbb.in/media/2026/02/699ff839a8b439526b63637a_1772091449522.jpg"},
+  {name:"Skincare essentials",cat:"Beauty",emoji:"🧴",q:"skincare products",img:"https://www.abyra.net/cdn/shop/files/ChatGPT_Image_Jun_30_2026_11_27_27_PM_0daafe3d-3ff6-48e5-b1f4-0e10efe9e59f.png?v=1783373525"}
+];
+let category = "All";
+
+function renderProducts() {
+  const q = (document.getElementById("search").value || "").toLowerCase();
+  document.getElementById("grid").innerHTML = products
+    .filter(p => (category === "All" || p.cat === category) && p.name.toLowerCase().includes(q))
+    .map(p => `<article class="product" onclick="openMeesho('${encodeURIComponent(p.q)}')">
+      <div class="pic"><img src="${p.img}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.style.display='none';this.parentElement.textContent='${p.emoji}';this.parentElement.style.display='grid';this.parentElement.style.placeItems='center';this.parentElement.style.fontSize='54px'"></div>
+      <div class="info">
+        <div class="name">${escapeHtml(p.name)}</div>
+        <div class="price">Explore on Meesho</div>
+        <div class="hint">Tap to view live listings ↗</div>
+      </div>
+    </article>`).join("");
+}
+function openMeesho(q) { window.open("https://www.meesho.com/search?q=" + q, "_blank", "noopener"); }
+function choose(c, el) {
+  category = c;
+  document.querySelectorAll("#catChips .chip").forEach(b => b.classList.remove("active"));
+  if (el) el.classList.add("active");
+  renderProducts();
+}
+function filterProducts() { renderProducts(); }
+
+/* ==================== 2. GLOBAL STATE & AUTH ==================== */
+let me = null; // { uid, username, avatar, bio }
+let friendsMap = {};       // uid -> { uid, username, avatar, since }
+let incomingReqsMap = {};  // senderUid -> { fromUid, fromUsername, fromAvatar, createdAt }
+let allUsersMap = {};      // uid -> profile
+let chatMetaMap = {};      // peerUid -> { lastMsg, updatedAt, unread }
+let savedPostsMap = {};    // postId -> true
+
+let globalRefs = [];
+let tabRefs = [];
+let presenceTimer = null;
+
+function addGlobalListener(ref, ev, cb) {
+  ref.on(ev, cb);
+  globalRefs.push({ ref, ev, cb });
+}
+function clearGlobalListeners() {
+  globalRefs.forEach(x => x.ref.off(x.ev, x.cb));
+  globalRefs = [];
+}
+function addTabListener(ref, ev, cb) {
+  ref.on(ev, cb);
+  tabRefs.push({ ref, ev, cb });
+}
+function clearTabListeners() {
+  tabRefs.forEach(x => x.ref.off(x.ev, x.cb));
+  tabRefs = [];
+}
+
+function hideScreens() {
+  document.getElementById("shop").style.display = "none";
+  document.getElementById("shopHeader").style.display = "none";
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+}
+function backHome() {
+  clearTabListeners();
+  closeStoryModal();
+  closeCameraModal();
+  closeShareModal();
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("shop").style.display = "";
+  document.getElementById("shopHeader").style.display = "";
+}
+function enterLounge() {
+  hideScreens();
+  if (me) openSocialApp();
+  else document.getElementById("login").classList.add("active");
+}
+function openSocialApp() {
+  hideScreens();
+  document.getElementById("social").classList.add("active");
+  document.getElementById("topUserHandle").textContent = "@" + me.username;
+  switchTab("feed");
+}
+
+function cleanUsername(u) { return u.toLowerCase().replace(/[^a-z0-9_.-]/g, ""); }
+function syntheticEmail(u) { return cleanUsername(u) + "@shopnest-social.com"; }
+
+async function ensureUserProfile(user, fallbackUsername) {
+  const ref = db.ref("users/" + user.uid + "/profile");
+  const snap = await ref.once("value");
+  let data = snap.val();
+  if (!data) {
+    const uname = fallbackUsername || (user.email ? user.email.split("@")[0] : "member");
+    data = {
+      uid: user.uid,
+      username: uname,
+      usernameLower: cleanUsername(uname),
+      avatar: "😊",
+      bio: "Living the moment ✨",
+      createdAt: Date.now(),
+      lastSeen: Date.now()
+    };
+    await ref.set(data);
+  } else {
+    await ref.update({ lastSeen: Date.now() });
+  }
+  me = { uid: user.uid, username: data.username, avatar: data.avatar || "😊", bio: data.bio || "" };
+  initGlobalSync();
+}
+
+function initGlobalSync() {
+  clearGlobalListeners();
+  if (presenceTimer) clearInterval(presenceTimer);
+
+  presenceTimer = setInterval(() => {
+    if (me) db.ref(`users/${me.uid}/profile/lastSeen`).set(Date.now()).catch(() => {});
+  }, 35000);
+
+  // Sync all registered users (for username search)
+  addGlobalListener(db.ref("users"), "value", snap => {
+    const map = {};
+    snap.forEach(ch => {
+      const prof = ch.val() && ch.val().profile;
+      if (prof) map[ch.key] = { uid: ch.key, ...prof };
+    });
+    allUsersMap = map;
+    refreshCurrentDynamicViews();
+  });
+
+  // Sync accepted friends
+  addGlobalListener(db.ref(`friends/${me.uid}`), "value", snap => {
+    friendsMap = snap.val() || {};
+    refreshCurrentDynamicViews();
+  });
+
+  // Sync incoming friend requests
+  addGlobalListener(db.ref(`friendRequests/${me.uid}`), "value", snap => {
+    incomingReqsMap = snap.val() || {};
+    const count = Object.keys(incomingReqsMap).length;
+    const badge = document.getElementById("reqBadge");
+    if (badge) {
+      badge.style.display = count > 0 ? "inline-block" : "none";
+      badge.textContent = count;
+    }
+    refreshCurrentDynamicViews();
+  });
+
+  // Sync unread DM count
+  addGlobalListener(db.ref(`userChats/${me.uid}`), "value", snap => {
+    chatMetaMap = snap.val() || {};
+    let unread = 0;
+    Object.values(chatMetaMap).forEach(m => { unread += (m.unread || 0); });
+    const badge = document.getElementById("dmBadge");
+    if (badge) {
+      badge.style.display = unread > 0 ? "inline-block" : "none";
+      badge.textContent = unread;
+    }
+    refreshCurrentDynamicViews();
+  });
+
+  // Sync saved posts
+  addGlobalListener(db.ref(`savedPosts/${me.uid}`), "value", snap => {
+    savedPostsMap = snap.val() || {};
+  });
+}
+
+let currentActiveTab = "feed";
+function refreshCurrentDynamicViews() {
+  if (!document.getElementById("social").classList.contains("active")) return;
+  if (currentActiveTab === "friends") renderFriendsDirectory();
+  if (currentActiveTab === "messages" && !activeChatPeer) renderDmFriendsList();
+}
+
+auth.onAuthStateChanged(async user => {
+  if (user) {
+    try { await ensureUserProfile(user); } catch (e) {}
+  } else {
+    me = null;
+    clearGlobalListeners();
+    if (presenceTimer) clearInterval(presenceTimer);
+  }
+});
+
+async function login() {
+  const u = document.getElementById("username").value.trim();
+  const p = document.getElementById("password").value;
+  const msg = document.getElementById("loginMsg");
+  if (!u || !p) { msg.textContent = "Username aur password dono daalo."; return; }
+  msg.textContent = "Signing in...";
+  try {
+    const cr = await auth.signInWithEmailAndPassword(syntheticEmail(u), p);
+    await ensureUserProfile(cr.user, u);
+    msg.textContent = "";
+    openSocialApp();
+  } catch (e) {
+    msg.textContent = "Login failed: " + friendlyError(e);
+  }
+}
+
+async function createAccount() {
+  const u = document.getElementById("username").value.trim();
+  const p = document.getElementById("password").value;
+  const msg = document.getElementById("loginMsg");
+  const clean = cleanUsername(u);
+  if (!u || !p) { msg.textContent = "Username aur password dono daalo."; return; }
+  if (clean.length < 3 || p.length < 6) {
+    msg.textContent = "Username min 3 chars (a-z, 0-9, _) aur password min 6 chars rakhein.";
+    return;
+  }
+  msg.textContent = "Creating account...";
+  try {
+    const cr = await auth.createUserWithEmailAndPassword(syntheticEmail(u), p);
+    await ensureUserProfile(cr.user, u);
+    msg.textContent = "";
+    openSocialApp();
+  } catch (e) {
+    msg.textContent = "Error: " + friendlyError(e);
+  }
+}
+
+function friendlyError(e) {
+  if (!e || !e.code) return e?.message || "Error";
+  if (e.code === "auth/email-already-in-use") return "Ye username pehle se registered hai, Login karein.";
+  if (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" || e.code === "auth/user-not-found") {
+    return "Username ya password galat hai. Naya account banane ke liye 'Create Account' dabayein.";
+  }
+  return e.message;
+}
+
+async function logout() {
+  clearTabListeners();
+  clearGlobalListeners();
+  if (presenceTimer) clearInterval(presenceTimer);
+  try { await auth.signOut(); } catch (e) {}
+  me = null;
+  backHome();
+}
+
+/* ==================== 3. HELPERS & COMPRESSION ==================== */
+function compressImage(fileOrDataUrl, maxW = 760, quality = 0.74) {
+  return new Promise((resolve, reject) => {
+    const processSrc = src => {
+      const img = new Image();
+      img.onload = () => {
+        let w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+        const canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = reject;
+      img.src = src;
+    };
+    if (typeof fileOrDataUrl === "string") {
+      processSrc(fileOrDataUrl);
+    } else {
+      const reader = new FileReader();
+      reader.onload = ev => processSrc(ev.target.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(fileOrDataUrl);
+    }
+  });
+}
+
+function isAllowedFriendOrMe(uid) {
+  return uid === me.uid || !!friendsMap[uid];
+}
+
+function timeAgo(ts) {
+  if (!ts) return "";
+  const s = Math.max(1, Math.floor((Date.now() - ts) / 1000));
+  if (s < 60) return "Just now";
+  if (s < 3600) return Math.floor(s / 60) + "m";
+  if (s < 86400) return Math.floor(s / 3600) + "h";
+  return Math.floor(s / 86400) + "d";
+}
+function clockStr(ts) {
+  if (!ts) return "";
+  return new Date(ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+}
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+}
+
+/* ==================== 4. TAB ROUTER ==================== */
+function switchTab(tab) {
+  if (!me) { enterLounge(); return; }
+  currentActiveTab = tab;
+  clearTabListeners();
+  activeChatPeer = null;
+
+  document.querySelectorAll("#bottomNav .nav-btn").forEach(b => b.classList.remove("active"));
+  const navBtn = document.getElementById("nav-" + tab);
+  if (navBtn) navBtn.classList.add("active");
+
+  if (tab === "feed") renderFeedScreen();
+  if (tab === "reels") renderReelsScreen();
+  if (tab === "friends") renderFriendsScreen();
+  if (tab === "messages") renderMessagesScreen();
+  if (tab === "profile") renderProfileScreen();
+}
+
+/* ==================== 5. HOME FEED + STORIES STRIP ==================== */
+let postPendingImg = "";
+let postPendingEmoji = "";
+let liveStories = [];
+
+function renderFeedScreen() {
+  postPendingImg = "";
+  postPendingEmoji = "";
+  const box = document.getElementById("appContent");
+  box.innerHTML = `
+    <!-- Stories Bar -->
+    <div class="stories-strip" id="storiesBar"></div>
+
+    <!-- Create Post Composer -->
+    <div class="card">
+      <div class="row" style="margin-bottom:6px">
+        <div class="avatar">${escapeHtml(me.avatar)}</div>
+        <div style="font-weight:700;font-size:14px">Create Post</div>
+      </div>
+      <textarea id="feedPostText" placeholder="Write a caption for your friends…"></textarea>
+      <div class="between">
+        <div class="row">
+          <button class="btn secondary small" onclick="openSilentCamera('post')">📸 Camera</button>
+          <label class="btn secondary small" style="cursor:pointer">
+            🖼️ Gallery
+            <input type="file" id="feedImgFile" accept="image/*" style="display:none" onchange="handleFeedImgSelect(this)">
+          </label>
+          <div class="emoji-strip" id="feedEmojiRow">
+            ${["🌸","✨","🔥","❤️","🎉"].map(e => `<button type="button" class="e-pill" onclick="toggleFeedEmoji('${e}',this)">${e}</button>`).join("")}
+          </div>
+        </div>
+        <button class="btn insta" id="feedPostBtn" onclick="submitFeedPost()">Share</button>
+      </div>
+      <div id="feedImgPreviewBox"></div>
+    </div>
+
+    <!-- Feed Stream -->
+    <div id="feedPostsStream"><p class="sub">Loading friends' posts...</p></div>
+  `;
+
+  // Listen to 24-hour Stories (Friends + Self)
+  addTabListener(db.ref("stories"), "value", snap => {
+    const bar = document.getElementById("storiesBar");
+    if (!bar) return;
+    const now = Date.now();
+    const list = [];
+    snap.forEach(ch => {
+      const val = ch.val();
+      if (!val) return;
+      if (now - val.createdAt >= 86400000) {
+        db.ref("stories/" + ch.key).remove().catch(() => {});
+        return;
+      }
+      if (isAllowedFriendOrMe(val.authorUid)) {
+        list.push({ id: ch.key, ...val });
+      }
+    });
+    liveStories = list;
+
+    let html = `
+      <div class="story-pill" onclick="openCreateStoryModal()">
+        <div class="story-ring add-ring"><div class="story-inner" style="font-size:22px;color:var(--pink)">＋</div></div>
+        <div>Your Story</div>
+      </div>
+    `;
+    html += list.map((st, idx) => {
+      const seenByMe = st.views && st.views[me.uid];
+      return `
+        <div class="story-pill" onclick="openStoryViewer(${idx})">
+          <div class="story-ring ${seenByMe ? "seen" : ""}">
+            <div class="story-inner">${st.image ? `<img src="${st.image}" alt="Story">` : escapeHtml(st.authorAvatar || "✨")}</div>
+          </div>
+          <div>${st.authorUid === me.uid ? "You" : "@" + escapeHtml(st.authorName)}</div>
+        </div>
+      `;
+    }).join("");
+    bar.innerHTML = html;
+  });
+
+  // Listen to Posts (Friends + Self)
+  addTabListener(db.ref("posts").limitToLast(60), "value", snap => {
+    const stream = document.getElementById("feedPostsStream");
+    if (!stream) return;
+    const items = [];
+    snap.forEach(ch => {
+      const val = ch.val();
+      if (val && isAllowedFriendOrMe(val.authorUid)) {
+        items.push({ id: ch.key, ...val });
+      }
+    });
+    items.reverse();
+
+    if (!items.length) {
+      stream.innerHTML = `
+        <div class="card" style="text-align:center;padding:24px">
+          <div style="font-size:34px;margin-bottom:8px">👋</div>
+          <b>Welcome to InstaLounge!</b>
+          <p class="sub">Abhi feed khali hai. Pehli post share karein ya <b>Friends</b> tab mein jaakar doston ko username se add karein!</p>
+          <button class="btn insta" onclick="switchTab('friends')">Find Friends</button>
+        </div>`;
+      return;
+    }
+
+    stream.innerHTML = items.map(p => renderPostCardHtml(p)).join("");
+  });
+}
+
+function renderPostCardHtml(p) {
+  const likes = p.likes || {};
+  const likeCount = Object.keys(likes).length;
+  const liked = !!likes[me.uid];
+  const comments = p.comments ? Object.entries(p.comments).map(([k, v]) => ({ id: k, ...v })) : [];
+  const isMine = p.authorUid === me.uid;
+  const isSaved = !!savedPostsMap[p.id];
+
+  return `
+    <article class="post-card">
+      <div class="post-header">
+        <div class="row" style="gap:9px">
+          <div class="avatar">${escapeHtml(p.authorAvatar || "😊")}</div>
+          <div>
+            <div style="font-weight:700;font-size:14px">@${escapeHtml(p.authorName)}</div>
+            <div style="font-size:11px;color:var(--sub)">${timeAgo(p.createdAt)}</div>
+          </div>
+        </div>
+        ${isMine ? `<button class="btn danger small" onclick="deleteFeedPost('${p.id}')">Delete</button>` : ""}
+      </div>
+
+      <div class="post-media" ondblclick="doubleTapLikePost('${p.id}', this)">
+        ${p.image ? `<img src="${p.image}" alt="Post" loading="lazy">` : (p.emoji ? `<div class="post-emoji-art">${escapeHtml(p.emoji)}</div>` : "")}
+      </div>
+
+      <div class="post-body">
+        <div class="action-row">
+          <div class="action-left">
+            <button class="ico-btn ${liked ? "liked" : ""}" onclick="togglePostLike('${p.id}', ${liked})">
+              ${liked ? "❤️" : "🤍"} <span>${likeCount}</span>
+            </button>
+            <button class="ico-btn" onclick="document.getElementById('pcmt-${p.id}').focus()">
+              💬 <span>${comments.length}</span>
+            </button>
+            <button class="ico-btn" onclick="openShareModal('post', '${p.id}', '${escapeHtml(p.authorName)}', '${escapeHtml((p.text || "Shared a photo").slice(0, 60))}', '${p.image || ""}')">
+              ↗
+            </button>
+          </div>
+          <button class="ico-btn" onclick="toggleSavePost('${p.id}', ${isSaved})" title="Save post">
+            ${isSaved ? "🔖" : "📑"}
+          </button>
+        </div>
+
+        ${p.text ? `<div class="caption"><b>@${escapeHtml(p.authorName)}</b> ${escapeHtml(p.text)}</div>` : ""}
+
+        <div class="cmt-list">
+          ${comments.map(c => `<div class="cmt-row"><b>@${escapeHtml(c.username)}</b> ${escapeHtml(c.text)}</div>`).join("")}
+          <div class="cmt-input">
+            <input id="pcmt-${p.id}" placeholder="Add a comment…" onkeydown="if(event.key==='Enter')submitPostComment('${p.id}')">
+            <button class="btn small" onclick="submitPostComment('${p.id}')">Post</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function toggleFeedEmoji(e, btn) {
+  postPendingEmoji = postPendingEmoji === e ? "" : e;
+  document.querySelectorAll("#feedEmojiRow .e-pill").forEach(b => b.classList.remove("active"));
+  if (postPendingEmoji && btn) btn.classList.add("active");
+}
+
+async function handleFeedImgSelect(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  postPendingImg = await compressImage(f, 800, 0.75);
+  showFeedImgPreview();
+}
+function showFeedImgPreview() {
+  const box = document.getElementById("feedImgPreviewBox");
+  if (!box) return;
+  box.innerHTML = postPendingImg ? `
+    <div class="preview-thumb">
+      <img src="${postPendingImg}" alt="Preview">
+      <button type="button" onclick="clearFeedImg()">✕</button>
+    </div>` : "";
+}
+function clearFeedImg() {
+  postPendingImg = "";
+  const f = document.getElementById("feedImgFile");
+  if (f) f.value = "";
+  showFeedImgPreview();
+}
+
+async function submitFeedPost() {
+  const txtEl = document.getElementById("feedPostText");
+  const text = txtEl.value.trim();
+  if (!text && !postPendingImg && !postPendingEmoji) {
+    alert("Post ke liye photo, camera snap ya text daalein.");
+    return;
+  }
+  const btn = document.getElementById("feedPostBtn");
+  btn.disabled = true;
+  try {
+    await db.ref("posts").push({
+      authorUid: me.uid,
+      authorName: me.username,
+      authorAvatar: me.avatar,
+      text,
+      image: postPendingImg || null,
+      emoji: postPendingEmoji || "",
+      createdAt: Date.now()
+    });
+    txtEl.value = "";
+    clearFeedImg();
+    postPendingEmoji = "";
+    document.querySelectorAll("#feedEmojiRow .e-pill").forEach(b => b.classList.remove("active"));
+  } catch (e) {
+    alert("Post error: " + e.message);
+  }
+  btn.disabled = false;
+}
+
+function doubleTapLikePost(postId, container) {
+  db.ref(`posts/${postId}/likes/${me.uid}`).set(true);
+  const h = document.createElement("div");
+  h.className = "heart-burst";
+  h.textContent = "❤️";
+  container.appendChild(h);
+  setTimeout(() => h.remove(), 800);
+}
+function togglePostLike(postId, isLiked) {
+  db.ref(`posts/${postId}/likes/${me.uid}`).set(isLiked ? null : true);
+}
+async function submitPostComment(postId) {
+  const inp = document.getElementById("pcmt-" + postId);
+  const text = inp ? inp.value.trim() : "";
+  if (!text) return;
+  inp.value = "";
+  await db.ref(`posts/${postId}/comments`).push({
+    uid: me.uid,
+    username: me.username,
+    text,
+    createdAt: Date.now()
+  });
+}
+function toggleSavePost(postId, isSaved) {
+  db.ref(`savedPosts/${me.uid}/${postId}`).set(isSaved ? null : true);
+}
+function deleteFeedPost(postId) {
+  if (confirm("Is post ko delete karein?")) db.ref("posts/" + postId).remove();
+}
+
+/* ==================== 6. STORIES (24H + VIEWER LIST + DM REPLY) ==================== */
+const STORY_BG_LIST = [
+  "linear-gradient(135deg,#f43397,#7c3aed)",
+  "linear-gradient(135deg,#0284c7,#1e3a8a)",
+  "linear-gradient(135deg,#9333ea,#311042)",
+  "linear-gradient(135deg,#059669,#064e3b)"
+];
+let newStoryPendingImg = "";
+let activeStoryIdx = 0;
+let storyTickTimer = null;
+
+function openCreateStoryModal() {
+  newStoryPendingImg = "";
+  document.getElementById("newStoryCaption").value = "";
+  document.getElementById("newStoryPreview").innerHTML = "";
+  document.getElementById("createStoryModal").classList.add("open");
+}
+function closeCreateStoryModal() {
+  document.getElementById("createStoryModal").classList.remove("open");
+}
+async function pickStoryFile(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  newStoryPendingImg = await compressImage(f, 680, 0.72);
+  renderNewStoryThumb();
+}
+function renderNewStoryThumb() {
+  document.getElementById("newStoryPreview").innerHTML = newStoryPendingImg ? `
+    <div class="preview-thumb">
+      <img src="${newStoryPendingImg}" alt="Story preview">
+      <button type="button" onclick="newStoryPendingImg='';renderNewStoryThumb()">✕</button>
+    </div>` : "";
+}
+async function publishStory() {
+  const text = document.getElementById("newStoryCaption").value.trim();
+  const bgIdx = parseInt(document.getElementById("newStoryBg").value || "0", 10);
+  if (!text && !newStoryPendingImg) {
+    alert("Story ke liye photo capture/select karein ya caption likhein.");
+    return;
+  }
+  const btn = document.getElementById("publishStoryBtn");
+  btn.disabled = true;
+  try {
+    await db.ref("stories").push({
+      authorUid: me.uid,
+      authorName: me.username,
+      authorAvatar: me.avatar,
+      text,
+      image: newStoryPendingImg || null,
+      theme: STORY_BG_LIST[bgIdx] || STORY_BG_LIST[0],
+      createdAt: Date.now()
+    });
+    closeCreateStoryModal();
+  } catch (e) {
+    alert("Story upload error: " + e.message);
+  }
+  btn.disabled = false;
+}
+
+function openStoryViewer(idx) {
+  if (!liveStories[idx]) return;
+  activeStoryIdx = idx;
+  const st = liveStories[idx];
+
+  const card = document.getElementById("storyViewerCard");
+  card.style.background = st.theme || STORY_BG_LIST[0];
+
+  document.getElementById("svAvatar").textContent = st.authorAvatar || "✨";
+  document.getElementById("svUser").textContent = "@" + st.authorName;
+  document.getElementById("svTime").textContent = timeAgo(st.createdAt);
+
+  document.getElementById("svBody").innerHTML = `
+    ${st.image ? `<img src="${st.image}" alt="Story">` : ""}
+    ${st.text ? `<div class="story-text-big">${escapeHtml(st.text)}</div>` : ""}
+  `;
+
+  // Record Story Seen with user details
+  if (st.authorUid !== me.uid) {
+    db.ref(`stories/${st.id}/views/${me.uid}`).set({
+      username: me.username,
+      avatar: me.avatar,
+      seenAt: Date.now()
+    }).catch(() => {});
+  }
+
+  // Show "Seen by" button if author, else show quick reply to DM
+  const seenBtn = document.getElementById("svSeenBtn");
+  const seenDrawer = document.getElementById("svSeenDrawer");
+  const replyBox = document.getElementById("svReplyBox");
+  seenDrawer.style.display = "none";
+
+  if (st.authorUid === me.uid) {
+    const viewers = st.views ? Object.values(st.views) : [];
+    seenBtn.style.display = "inline-flex";
+    seenBtn.textContent = `👁️ Seen by ${viewers.length}`;
+    seenDrawer.innerHTML = viewers.length
+      ? viewers.map(v => `<div class="between" style="padding:4px 0;border-bottom:1px solid #333"><span>${escapeHtml(v.avatar || "😊")} <b>@${escapeHtml(v.username)}</b></span><span>${timeAgo(v.seenAt)}</span></div>`).join("")
+      : `<div class="sub">Abhi kisi friend ne story nahi dekhi hai.</div>`;
+    replyBox.innerHTML = `<button class="btn danger small" style="width:100%" onclick="deleteMyStory('${st.id}')">Delete Story</button>`;
+  } else {
+    seenBtn.style.display = "none";
+    replyBox.innerHTML = `
+      <div class="row">
+        <input id="storyQuickReply" placeholder="Reply to @${escapeHtml(st.authorName)}'s story…" style="margin:0;flex:1;background:rgba(0,0,0,.55)" onfocus="pauseStoryTimer()" onkeydown="if(event.key==='Enter')sendStoryReply('${st.authorUid}','${escapeHtml(st.authorName)}','${escapeHtml(st.text || "Story")}')">
+        <button class="btn insta small" onclick="sendStoryReply('${st.authorUid}','${escapeHtml(st.authorName)}','${escapeHtml(st.text || "Story")}')">Send</button>
+      </div>
+    `;
+  }
+
+  document.getElementById("storyModal").classList.add("open");
+  startStoryProgress();
+}
+
+function startStoryProgress() {
+  if (storyTickTimer) clearInterval(storyTickTimer);
+  const bar = document.getElementById("storyProgBar");
+  let p = 0;
+  bar.style.width = "0%";
+  storyTickTimer = setInterval(() => {
+    p += 2;
+    bar.style.width = p + "%";
+    if (p >= 100) {
+      clearInterval(storyTickTimer);
+      stepStory(1);
+    }
+  }, 110);
+}
+function pauseStoryTimer() {
+  if (storyTickTimer) clearInterval(storyTickTimer);
+}
+function toggleSeenList() {
+  pauseStoryTimer();
+  const d = document.getElementById("svSeenDrawer");
+  d.style.display = d.style.display === "none" ? "block" : "none";
+}
+function stepStory(dir) {
+  const nxt = activeStoryIdx + dir;
+  if (nxt >= 0 && nxt < liveStories.length) openStoryViewer(nxt);
+  else closeStoryModal();
+}
+function closeStoryModal() {
+  if (storyTickTimer) clearInterval(storyTickTimer);
+  document.getElementById("storyModal").classList.remove("open");
+}
+function deleteMyStory(storyId) {
+  db.ref("stories/" + storyId).remove();
+  closeStoryModal();
+}
+async function sendStoryReply(peerUid, peerName, storySnippet) {
+  const inp = document.getElementById("storyQuickReply");
+  const txt = inp ? inp.value.trim() : "";
+  if (!txt) return;
+  const chatId = [me.uid, peerUid].sort().join("_");
+  const now = Date.now();
+  await db.ref(`chats/${chatId}/messages`).push({
+    senderUid: me.uid,
+    text: txt,
+    replyTo: { username: peerName + " (Story)", text: storySnippet },
+    read: false,
+    createdAt: now
+  });
+  await db.ref(`userChats/${me.uid}/${peerUid}`).update({ lastMsg: "Replied to story: " + txt, updatedAt: now });
+  await db.ref(`userChats/${peerUid}/${me.uid}`).transaction(c => ({
+    lastMsg: "Replied to your story: " + txt,
+    updatedAt: now,
+    unread: ((c && c.unread) || 0) + 1
+  }));
+  closeStoryModal();
+  alert("Story reply sent to @" + peerName);
+}
+
+/* ==================== 7. REELS TAB (CREATE, WATCH, LIKE, SHARE IN DM) ==================== */
+let pendingReelVideo = "";
+let pendingReelSlides = [];
+
+function renderReelsScreen() {
+  const box = document.getElementById("appContent");
+  box.innerHTML = `
+    <div class="between" style="margin-bottom:12px">
+      <h3 style="margin:0">🎬 Friends Reels</h3>
+      <button class="btn insta small" onclick="openCreateReelModal()">＋ Create Reel</button>
+    </div>
+    <div id="reelsStream"><p class="sub">Loading reels...</p></div>
+  `;
+
+  addTabListener(db.ref("reels").limitToLast(40), "value", snap => {
+    const stream = document.getElementById("reelsStream");
+    if (!stream) return;
+    const list = [];
+    snap.forEach(ch => {
+      const val = ch.val();
+      if (val && isAllowedFriendOrMe(val.authorUid)) {
+        list.push({ id: ch.key, ...val });
+      }
+    });
+    list.reverse();
+
+    if (!list.length) {
+      stream.innerHTML = `
+        <div class="card" style="text-align:center;padding:24px">
+          <div style="font-size:36px;margin-bottom:8px">🎬</div>
+          <b>No Reels Yet</b>
+          <p class="sub">Apni pehli short video ya photo-reel banayein aur friends ke saath share karein!</p>
+          <button class="btn insta" onclick="openCreateReelModal()">Create First Reel</button>
+        </div>`;
+      return;
+    }
+
+    stream.innerHTML = list.map(r => {
+      const likes = r.likes || {};
+      const likeCount = Object.keys(likes).length;
+      const liked = !!likes[me.uid];
+      const comments = r.comments ? Object.entries(r.comments).map(([k, v]) => ({ id: k, ...v })) : [];
+      const firstImg = (r.slides && r.slides[0]) || "";
+
+      return `
+        <div class="reel-card">
+          <div class="reel-stage" ondblclick="doubleTapLikeReel('${r.id}', this)">
+            ${r.videoData
+              ? `<video src="${r.videoData}" loop playsinline controls></video>`
+              : `<img class="reel-kenburns" src="${firstImg}" alt="Reel">`
+            }
+            <div class="reel-overlay">
+              <div class="between">
+                <div class="row" style="gap:8px">
+                  <div class="avatar" style="width:32px;height:32px;font-size:16px">${escapeHtml(r.authorAvatar || "🎬")}</div>
+                  <b style="font-size:13px;text-shadow:0 1px 4px #000">@${escapeHtml(r.authorName)}</b>
+                </div>
+                ${r.authorUid === me.uid ? `<button class="btn danger small" onclick="deleteReel('${r.id}')">Delete</button>` : ""}
+              </div>
+
+              <div style="max-width:80%">
+                ${r.caption ? `<div style="font-size:13px;text-shadow:0 1px 5px #000">${escapeHtml(r.caption)}</div>` : ""}
+                <div class="music-pill">🎵 ${escapeHtml(r.audioTag || "Original Audio")}</div>
+              </div>
+            </div>
+
+            <div class="reel-side">
+              <div>
+                <button class="reel-side-btn" onclick="toggleReelLike('${r.id}', ${liked})">${liked ? "❤️" : "🤍"}</button>
+                <div class="reel-side-label">${likeCount}</div>
+              </div>
+              <div>
+                <button class="reel-side-btn" onclick="document.getElementById('rcmt-${r.id}').focus()">💬</button>
+                <div class="reel-side-label">${comments.length}</div>
+              </div>
+              <div>
+                <button class="reel-side-btn" onclick="openShareModal('reel', '${r.id}', '${escapeHtml(r.authorName)}', '${escapeHtml((r.caption || "Watch this Reel").slice(0, 60))}', '${firstImg}')">↗</button>
+                <div class="reel-side-label">Share</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:10px 12px;background:var(--card)">
+            ${comments.map(c => `<div class="cmt-row"><b>@${escapeHtml(c.username)}</b> ${escapeHtml(c.text)}</div>`).join("")}
+            <div class="cmt-input">
+              <input id="rcmt-${r.id}" placeholder="Comment on reel…" onkeydown="if(event.key==='Enter')submitReelComment('${r.id}')">
+              <button class="btn small" onclick="submitReelComment('${r.id}')">Send</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  });
+}
+
+function openCreateReelModal() {
+  pendingReelVideo = "";
+  pendingReelSlides = [];
+  document.getElementById("newReelCaption").value = "";
+  document.getElementById("newReelAudio").value = "";
+  document.getElementById("reelMediaPreview").textContent = "";
+  document.getElementById("createReelModal").classList.add("open");
+}
+function closeCreateReelModal() {
+  document.getElementById("createReelModal").classList.remove("open");
+}
+
+function pickReelVideo(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  if (f.size > 2.4 * 1024 * 1024) {
+    alert("Video size 2.4 MB se chota rakhein (ya 1-3 photos select karke Photo Reel banayein).");
+    inp.value = "";
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    pendingReelVideo = ev.target.result;
+    pendingReelSlides = [];
+    document.getElementById("reelMediaPreview").textContent = "✅ Video ready: " + f.name;
+  };
+  reader.readAsDataURL(f);
+}
+
+async function pickReelPhotos(inp) {
+  const files = Array.from(inp.files || []).slice(0, 3);
+  if (!files.length) return;
+  pendingReelVideo = "";
+  pendingReelSlides = [];
+  for (const f of files) {
+    const comp = await compressImage(f, 720, 0.74);
+    pendingReelSlides.push(comp);
+  }
+  document.getElementById("reelMediaPreview").textContent = `✅ ${pendingReelSlides.length} photo(s) ready for animated Reel`;
+}
+
+async function publishReel() {
+  const caption = document.getElementById("newReelCaption").value.trim();
+  const audioTag = document.getElementById("newReelAudio").value.trim() || "Original Audio";
+  if (!pendingReelVideo && !pendingReelSlides.length) {
+    alert("Reel ke liye short video ya photo select karein.");
+    return;
+  }
+  const btn = document.getElementById("publishReelBtn");
+  btn.disabled = true;
+  try {
+    await db.ref("reels").push({
+      authorUid: me.uid,
+      authorName: me.username,
+      authorAvatar: me.avatar,
+      caption,
+      audioTag,
+      videoData: pendingReelVideo || null,
+      slides: pendingReelSlides.length ? pendingReelSlides : null,
+      createdAt: Date.now()
+    });
+    closeCreateReelModal();
+  } catch (e) {
+    alert("Reel upload error: " + e.message);
+  }
+  btn.disabled = false;
+}
+
+function doubleTapLikeReel(reelId, stage) {
+  db.ref(`reels/${reelId}/likes/${me.uid}`).set(true);
+  const h = document.createElement("div");
+  h.className = "heart-burst";
+  h.textContent = "❤️";
+  stage.appendChild(h);
+  setTimeout(() => h.remove(), 800);
+}
+function toggleReelLike(reelId, isLiked) {
+  db.ref(`reels/${reelId}/likes/${me.uid}`).set(isLiked ? null : true);
+}
+async function submitReelComment(reelId) {
+  const inp = document.getElementById("rcmt-" + reelId);
+  const text = inp ? inp.value.trim() : "";
+  if (!text) return;
+  inp.value = "";
+  await db.ref(`reels/${reelId}/comments`).push({
+    uid: me.uid,
+    username: me.username,
+    text,
+    createdAt: Date.now()
+  });
+}
+function deleteReel(reelId) {
+  if (confirm("Is Reel ko delete karein?")) db.ref("reels/" + reelId).remove();
+}
+
+/* ==================== 8. FRIENDS & FRIEND REQUESTS SYSTEM ==================== */
+let sentRequestsCache = {};
+
+function renderFriendsScreen() {
+  const box = document.getElementById("appContent");
+  box.innerHTML = `
+    <div class="card">
+      <h3 style="margin:0 0 6px">🔍 Add Friend by Username</h3>
+      <p class="sub" style="margin:0 0 8px">Username search karein aur Friend Request bhejein. Accept hone par aap chat, reels, stories aur camera snaps share kar sakte hain.</p>
+      <input id="friendSearchInput" placeholder="Type @username to search…" oninput="renderFriendsDirectory()">
+    </div>
+    <div id="friendsDirectoryBody"></div>
+  `;
+
+  // Track outgoing requests sent by me
+  addTabListener(db.ref("friendRequests"), "value", snap => {
+    const sent = {};
+    snap.forEach(targetSnap => {
+      if (targetSnap.hasChild(me.uid)) {
+        sent[targetSnap.key] = true;
+      }
+    });
+    sentRequestsCache = sent;
+    renderFriendsDirectory();
+  });
+
+  renderFriendsDirectory();
+}
+
+function renderFriendsDirectory() {
+  const body = document.getElementById("friendsDirectoryBody");
+  if (!body) return;
+  const q = (document.getElementById("friendSearchInput")?.value || "").trim().toLowerCase().replace(/^@/, "");
+
+  const incomingList = Object.values(incomingReqsMap);
+  const friendsList = Object.values(friendsMap);
+
+  // Search results across all registered users
+  const searchMatches = q
+    ? Object.values(allUsersMap).filter(u =>
+        u.uid !== me.uid && (u.username || "").toLowerCase().includes(q)
+      )
+    : [];
+
+  let html = "";
+
+  // 1. Search Results
+  if (q) {
+    html += `<h4 style="margin:12px 0 8px">Search Results (${searchMatches.length})</h4>`;
+    if (!searchMatches.length) {
+      html += `<p class="sub">"${escapeHtml(q)}" naam ka koi user nahi mila.</p>`;
+    } else {
+      html += searchMatches.map(u => {
+        const isFriend = !!friendsMap[u.uid];
+        const hasIncoming = !!incomingReqsMap[u.uid];
+        const hasSent = !!sentRequestsCache[u.uid];
+        let actionBtn = "";
+        if (isFriend) {
+          actionBtn = `<button class="btn insta small" onclick="openDirectChatWith('${u.uid}')">Message</button>`;
+        } else if (hasIncoming) {
+          actionBtn = `<button class="btn success small" onclick="acceptFriendRequest('${u.uid}')">Accept Request</button>`;
+        } else if (hasSent) {
+          actionBtn = `<button class="btn secondary small" onclick="cancelFriendRequest('${u.uid}')">Requested ✓</button>`;
+        } else {
+          actionBtn = `<button class="btn small" onclick="sendFriendRequest('${u.uid}')">＋ Add Friend</button>`;
+        }
+        return `
+          <div class="friend-row">
+            <div class="row" style="gap:10px">
+              <div class="avatar">${escapeHtml(u.avatar || "😊")}</div>
+              <div>
+                <div style="font-weight:700;font-size:14px">@${escapeHtml(u.username)}</div>
+                <div class="sub" style="font-size:12px">${escapeHtml(u.bio || "InstaLounge member")}</div>
+              </div>
+            </div>
+            ${actionBtn}
+          </div>
+        `;
+      }).join("");
+    }
+  }
+
+  // 2. Incoming Friend Requests
+  html += `<h4 style="margin:16px 0 8px">Friend Requests (${incomingList.length})</h4>`;
+  if (!incomingList.length) {
+    html += `<p class="sub">Koi pending friend request nahi hai.</p>`;
+  } else {
+    html += incomingList.map(req => `
+      <div class="friend-row">
+        <div class="row" style="gap:10px">
+          <div class="avatar">${escapeHtml(req.fromAvatar || "😊")}</div>
+          <div>
+            <div style="font-weight:700;font-size:14px">@${escapeHtml(req.fromUsername)}</div>
+            <div class="sub" style="font-size:11px">Sent you a friend request • ${timeAgo(req.createdAt)}</div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn success small" onclick="acceptFriendRequest('${req.fromUid}')">Accept</button>
+          <button class="btn secondary small" onclick="declineFriendRequest('${req.fromUid}')">Decline</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // 3. My Accepted Friends
+  html += `<h4 style="margin:16px 0 8px">My Friends (${friendsList.length})</h4>`;
+  if (!friendsList.length) {
+    html += `<p class="sub">Abhi aapki friend list khali hai. Upar username search karke friend request bhejein!</p>`;
+  } else {
+    const now = Date.now();
+    html += friendsList.map(f => {
+      const liveProf = allUsersMap[f.uid] || f;
+      const online = liveProf.lastSeen && (now - liveProf.lastSeen < 120000);
+      return `
+        <div class="friend-row">
+          <div class="row" style="gap:10px">
+            <div class="avatar">${escapeHtml(liveProf.avatar || "😊")}</div>
+            <div>
+              <div style="font-weight:700;font-size:14px">
+                <span class="dot ${online ? "online" : ""}"></span>@${escapeHtml(liveProf.username)}
+              </div>
+              <div class="sub" style="font-size:11px">${online ? "Active now" : "Friend"}</div>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn insta small" onclick="openDirectChatWith('${f.uid}')">💬 Chat</button>
+            <button class="btn secondary small" onclick="removeFriend('${f.uid}','${escapeHtml(liveProf.username)}')">Remove</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  body.innerHTML = html;
+}
+
+async function sendFriendRequest(targetUid) {
+  await db.ref(`friendRequests/${targetUid}/${me.uid}`).set({
+    fromUid: me.uid,
+    fromUsername: me.username,
+    fromAvatar: me.avatar,
+    createdAt: Date.now()
+  });
+}
+
+async function cancelFriendRequest(targetUid) {
+  await db.ref(`friendRequests/${targetUid}/${me.uid}`).remove();
+}
+
+async function acceptFriendRequest(senderUid) {
+  const senderProf = allUsersMap[senderUid] || incomingReqsMap[senderUid] || {};
+  const senderName = senderProf.username || senderProf.fromUsername || "member";
+  const senderAvatar = senderProf.avatar || senderProf.fromAvatar || "😊";
+  const now = Date.now();
+
+  await db.ref(`friends/${me.uid}/${senderUid}`).set({
+    uid: senderUid,
+    username: senderName,
+    avatar: senderAvatar,
+    since: now
+  });
+  await db.ref(`friends/${senderUid}/${me.uid}`).set({
+    uid: me.uid,
+    username: me.username,
+    avatar: me.avatar,
+    since: now
+  });
+  await db.ref(`friendRequests/${me.uid}/${senderUid}`).remove();
+}
+
+async function declineFriendRequest(senderUid) {
+  await db.ref(`friendRequests/${me.uid}/${senderUid}`).remove();
+}
+
+async function removeFriend(friendUid, friendName) {
+  if (!confirm(`@${friendName} ko friend list se hatana hai?`)) return;
+  await db.ref(`friends/${me.uid}/${friendUid}`).remove();
+  await db.ref(`friends/${friendUid}/${me.uid}`).remove();
+}
+
+/* ==================== 9. DIRECT MESSAGES (FRIENDS ONLY + CAMERA + REELS SHARE) ==================== */
+let activeChatPeer = null;
+let dmMsgsRef = null;
+let dmTypingRef = null;
+let dmTypingTimeout = null;
+let pendingDmImage = "";
+let pendingDmReply = null;
+
+function renderMessagesScreen() {
+  activeChatPeer = null;
+  pendingDmImage = "";
+  pendingDmReply = null;
+  const box = document.getElementById("appContent");
+  box.innerHTML = `
+    <div id="dmListView">
+      <div class="between" style="margin-bottom:10px">
+        <h3 style="margin:0">💬 Direct Messages</h3>
+        <button class="btn secondary small" onclick="switchTab('friends')">＋ Add Friend</button>
+      </div>
+      <div id="dmFriendsContainer"></div>
+    </div>
+    <div id="dmConversationView" style="display:none"></div>
+  `;
+  renderDmFriendsList();
+}
+
+function renderDmFriendsList() {
+  const wrap = document.getElementById("dmFriendsContainer");
+  if (!wrap) return;
+  const friends = Object.values(friendsMap);
+  if (!friends.length) {
+    wrap.innerHTML = `
+      <div class="card" style="text-align:center;padding:24px">
+        <div style="font-size:34px;margin-bottom:8px">🔒</div>
+        <b>Friends-Only Chat</b>
+        <p class="sub">Chat karne ke liye pehle <b>Friends</b> tab mein jaakar username pe Friend Request bhejein aur accept hone dein.</p>
+        <button class="btn insta" onclick="switchTab('friends')">Add Friends</button>
+      </div>`;
+    return;
+  }
+
+  friends.sort((a, b) => ((chatMetaMap[b.uid]?.updatedAt || 0) - (chatMetaMap[a.uid]?.updatedAt || 0)));
+  const now = Date.now();
+
+  wrap.innerHTML = friends.map(f => {
+    const prof = allUsersMap[f.uid] || f;
+    const meta = chatMetaMap[f.uid] || {};
+    const online = prof.lastSeen && (now - prof.lastSeen < 120000);
+    const unread = meta.unread || 0;
+    return `
+      <div class="friend-row" style="cursor:pointer" onclick="openDirectChatWith('${f.uid}')">
+        <div class="row" style="gap:10px">
+          <div class="avatar">${escapeHtml(prof.avatar || "😊")}</div>
+          <div>
+            <div style="font-weight:700;font-size:14px">
+              <span class="dot ${online ? "online" : ""}"></span>@${escapeHtml(prof.username)}
+            </div>
+            <div class="sub" style="font-size:12px">${meta.lastMsg ? escapeHtml(meta.lastMsg) : "Tap to message"}</div>
+          </div>
+        </div>
+        <div>
+          ${unread > 0 ? `<span class="nav-badge" style="position:static">${unread}</span>` : `<span class="sub" style="font-size:11px">${online ? "Online" : ""}</span>`}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function openDirectChatWith(peerUid) {
+  if (!friendsMap[peerUid]) {
+    alert("Sirf accepted friends ke saath hi chat kar sakte hain.");
+    switchTab("friends");
+    return;
+  }
+  if (currentActiveTab !== "messages") {
+    switchTab("messages");
+  }
+  const prof = allUsersMap[peerUid] || friendsMap[peerUid];
+  activeChatPeer = { uid: peerUid, username: prof.username, avatar: prof.avatar || "😊" };
+  pendingDmImage = "";
+  pendingDmReply = null;
+
+  document.getElementById("dmListView").style.display = "none";
+  const conv = document.getElementById("dmConversationView");
+  conv.style.display = "block";
+
+  const chatId = [me.uid, peerUid].sort().join("_");
+
+  conv.innerHTML = `
+    <div class="dm-shell">
+      <div class="dm-header">
+        <div class="row" style="gap:9px">
+          <button class="btn secondary small" onclick="closeDirectChat()">←</button>
+          <div class="avatar" style="width:34px;height:34px;font-size:17px">${escapeHtml(activeChatPeer.avatar)}</div>
+          <div>
+            <div style="font-weight:700;font-size:14px">@${escapeHtml(activeChatPeer.username)}</div>
+            <div style="font-size:11px;color:#38bdf8" id="dmTypingLine">Friends • Direct Chat</div>
+          </div>
+        </div>
+        <button class="btn secondary small" onclick="openSilentCamera('dm')" title="Send Silent Camera Snap">📸 Snap</button>
+      </div>
+
+      <div class="dm-messages" id="dmMessagesBox"><p class="sub">Loading chat...</p></div>
+
+      <div id="dmReplyBanner" style="display:none;padding:6px 12px;background:#1f222c;border-top:1px solid var(--border);font-size:12px" class="between"></div>
+      <div id="dmImgPreviewWrap" style="padding:0 12px"></div>
+
+      <div class="dm-tools">
+        <button class="tool-icon" onclick="openSilentCamera('dm')" title="Silent Camera (No Voice)">📸</button>
+        <label class="tool-icon" title="Send Image from Gallery">
+          🖼️
+          <input type="file" id="dmGalleryInput" accept="image/*" style="display:none" onchange="handleDmGalleryFile(this)">
+        </label>
+        <input type="text" id="dmTextBox" placeholder="Message @${escapeHtml(activeChatPeer.username)}…" oninput="sendTypingSignal('${chatId}')" onkeydown="if(event.key==='Enter')sendDmMessage('${chatId}')">
+        <button class="btn insta small" onclick="sendDmMessage('${chatId}')">Send</button>
+      </div>
+    </div>
+  `;
+
+  db.ref(`userChats/${me.uid}/${peerUid}/unread`).set(0).catch(() => {});
+
+  if (dmMsgsRef) dmMsgsRef.off();
+  dmMsgsRef = db.ref(`chats/${chatId}/messages`).limitToLast(120);
+  dmMsgsRef.on("value", snap => {
+    const box = document.getElementById("dmMessagesBox");
+    if (!box) return;
+    const msgs = [];
+    snap.forEach(ch => {
+      const m = ch.val();
+      msgs.push({ id: ch.key, ...m });
+      if (m.senderUid === peerUid && !m.read) {
+        db.ref(`chats/${chatId}/messages/${ch.key}/read`).set(true).catch(() => {});
+      }
+    });
+    db.ref(`userChats/${me.uid}/${peerUid}/unread`).set(0).catch(() => {});
+
+    if (!msgs.length) {
+      box.innerHTML = `<p class="sub" style="text-align:center;margin-top:40px">Say hi to @${escapeHtml(activeChatPeer.username)} 👋<br>Photos aur silent camera snaps bina voice ke share karein!</p>`;
+      return;
+    }
+
+    box.innerHTML = msgs.map(m => {
+      const isMine = m.senderUid === me.uid;
+      const reacts = m.reactions ? Object.values(m.reactions) : [];
+      const snippet = m.text || (m.image ? "📷 Photo" : (m.sharedCard ? `Shared ${m.sharedCard.type}` : "Message"));
+
+      return `
+        <div class="bubble ${isMine ? "me" : "them"}">
+          ${m.replyTo ? `<div class="reply-quote"><b>@${escapeHtml(m.replyTo.username)}:</b> ${escapeHtml(m.replyTo.text)}</div>` : ""}
+          ${m.sharedCard ? `
+            <div class="shared-embed" onclick="switchTab('${m.sharedCard.type === "reel" ? "reels" : "feed"}')">
+              ${m.sharedCard.previewImg ? `<img src="${m.sharedCard.previewImg}" alt="Shared">` : ""}
+              <div style="font-size:11px;font-weight:700">${m.sharedCard.type === "reel" ? "🎬 Reel" : "📸 Post"} by @${escapeHtml(m.sharedCard.authorName)}</div>
+              <div style="font-size:12px;opacity:.9">${escapeHtml(m.sharedCard.previewText || "")}</div>
+            </div>` : ""}
+          ${m.image ? `<img src="${m.image}" alt="Photo snap" onclick="window.open(this.src,'_blank')">` : ""}
+          ${m.text ? `<div>${escapeHtml(m.text)}</div>` : ""}
+          ${reacts.length ? `<div class="react-strip">${reacts.join(" ")}</div>` : ""}
+          <div class="bubble-meta">
+            <span style="cursor:pointer" title="React ❤️" onclick="toggleMsgHeart('${chatId}','${m.id}',${!!(m.reactions && m.reactions[me.uid])})">♡</span>
+            <span style="cursor:pointer" title="Reply" onclick="setDmReply('${escapeHtml(isMine ? me.username : activeChatPeer.username)}','${escapeHtml(snippet.slice(0,45))}')">↩</span>
+            <span>${clockStr(m.createdAt)}</span>
+            ${isMine ? `<span class="seen-tag">${m.read ? "Seen ✓✓" : "Sent ✓"}</span>` : ""}
+            ${isMine ? `<span style="cursor:pointer" title="Unsend" onclick="unsendDm('${chatId}','${m.id}')">🗑</span>` : ""}
+          </div>
+        </div>
+      `;
+    }).join("");
+    box.scrollTop = box.scrollHeight;
+  });
+
+  if (dmTypingRef) dmTypingRef.off();
+  dmTypingRef = db.ref(`chats/${chatId}/typing/${peerUid}`);
+  dmTypingRef.on("value", snap => {
+    const line = document.getElementById("dmTypingLine");
+    if (line) line.textContent = snap.val() ? "typing..." : "Friends • Direct Chat";
+  });
+}
+
+function closeDirectChat() {
+  if (dmMsgsRef) { dmMsgsRef.off(); dmMsgsRef = null; }
+  if (dmTypingRef) { dmTypingRef.off(); dmTypingRef = null; }
+  activeChatPeer = null;
+  document.getElementById("dmConversationView").style.display = "none";
+  document.getElementById("dmListView").style.display = "block";
+  renderDmFriendsList();
+}
+
+function sendTypingSignal(chatId) {
+  db.ref(`chats/${chatId}/typing/${me.uid}`).set(true).catch(() => {});
+  if (dmTypingTimeout) clearTimeout(dmTypingTimeout);
+  dmTypingTimeout = setTimeout(() => {
+    db.ref(`chats/${chatId}/typing/${me.uid}`).set(false).catch(() => {});
+  }, 1800);
+}
+
+function setDmReply(username, text) {
+  pendingDmReply = { username, text };
+  const banner = document.getElementById("dmReplyBanner");
+  if (!banner) return;
+  banner.style.display = "flex";
+  banner.innerHTML = `<span>Replying to <b>@${username}</b>: ${text}</span><button class="btn secondary small" onclick="clearDmReply()">✕</button>`;
+  document.getElementById("dmTextBox")?.focus();
+}
+function clearDmReply() {
+  pendingDmReply = null;
+  const banner = document.getElementById("dmReplyBanner");
+  if (banner) banner.style.display = "none";
+}
+
+async function handleDmGalleryFile(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  pendingDmImage = await compressImage(f, 720, 0.74);
+  showDmImagePreview();
+}
+function showDmImagePreview() {
+  const wrap = document.getElementById("dmImgPreviewWrap");
+  if (!wrap) return;
+  wrap.innerHTML = pendingDmImage ? `
+    <div class="preview-thumb">
+      <img src="${pendingDmImage}" alt="Snap preview" style="max-height:85px">
+      <button type="button" onclick="clearDmImage()">✕</button>
+    </div>` : "";
+}
+function clearDmImage() {
+  pendingDmImage = "";
+  const inp = document.getElementById("dmGalleryInput");
+  if (inp) inp.value = "";
+  showDmImagePreview();
+}
+
+async function sendDmMessage(chatId) {
+  if (!activeChatPeer) return;
+  const inp = document.getElementById("dmTextBox");
+  const text = inp.value.trim();
+  if (!text && !pendingDmImage) return;
+
+  const img = pendingDmImage || null;
+  const rep = pendingDmReply || null;
+  inp.value = "";
+  clearDmImage();
+  clearDmReply();
+  db.ref(`chats/${chatId}/typing/${me.uid}`).set(false).catch(() => {});
+
+  const now = Date.now();
+  await db.ref(`chats/${chatId}/messages`).push({
+    senderUid: me.uid,
+    text,
+    image: img,
+    replyTo: rep,
+    read: false,
+    createdAt: now
+  });
+
+  const summary = text || "📷 Photo";
+  await db.ref(`userChats/${me.uid}/${activeChatPeer.uid}`).update({ lastMsg: "You: " + summary, updatedAt: now });
+  await db.ref(`userChats/${activeChatPeer.uid}/${me.uid}`).transaction(c => ({
+    lastMsg: summary,
+    updatedAt: now,
+    unread: ((c && c.unread) || 0) + 1
+  }));
+}
+
+function toggleMsgHeart(chatId, msgId, hasHeart) {
+  db.ref(`chats/${chatId}/messages/${msgId}/reactions/${me.uid}`).set(hasHeart ? null : "❤️");
+}
+function unsendDm(chatId, msgId) {
+  if (confirm("Message unsend karein?")) {
+    db.ref(`chats/${chatId}/messages/${msgId}`).remove();
+  }
+}
+
+/* ==================== 10. SHARE POST / REEL TO FRIEND ==================== */
+let pendingSharePayload = null;
+
+function openShareModal(type, id, authorName, previewText, previewImg) {
+  pendingSharePayload = { type, id, authorName, previewText, previewImg };
+  document.getElementById("sharePreviewLabel").textContent = `${type === "reel" ? "🎬 Reel" : "📸 Post"} by @${authorName}`;
+
+  const friends = Object.values(friendsMap);
+  const listEl = document.getElementById("shareFriendList");
+  if (!friends.length) {
+    listEl.innerHTML = `<p class="sub">Share karne ke liye pehle friends add karein.</p>`;
+  } else {
+    listEl.innerHTML = friends.map(f => {
+      const prof = allUsersMap[f.uid] || f;
+      return `
+        <div class="friend-row">
+          <div class="row" style="gap:9px">
+            <div class="avatar" style="width:34px;height:34px">${escapeHtml(prof.avatar || "😊")}</div>
+            <b>@${escapeHtml(prof.username)}</b>
+          </div>
+          <button class="btn insta small" onclick="sendSharedCardToFriend('${f.uid}','${escapeHtml(prof.username)}')">Send</button>
+        </div>
+      `;
+    }).join("");
+  }
+  document.getElementById("shareModal").classList.add("open");
+}
+
+function closeShareModal() {
+  document.getElementById("shareModal").classList.remove("open");
+  pendingSharePayload = null;
+}
+
+async function sendSharedCardToFriend(peerUid, peerName) {
+  if (!pendingSharePayload) return;
+  const chatId = [me.uid, peerUid].sort().join("_");
+  const now = Date.now();
+  const label = pendingSharePayload.type === "reel" ? "🎬 Shared a Reel" : "📸 Shared a Post";
+
+  await db.ref(`chats/${chatId}/messages`).push({
+    senderUid: me.uid,
+    text: "",
+    sharedCard: pendingSharePayload,
+    read: false,
+    createdAt: now
+  });
+  await db.ref(`userChats/${me.uid}/${peerUid}`).update({ lastMsg: "You: " + label, updatedAt: now });
+  await db.ref(`userChats/${peerUid}/${me.uid}`).transaction(c => ({
+    lastMsg: label,
+    updatedAt: now,
+    unread: ((c && c.unread) || 0) + 1
+  }));
+  closeShareModal();
+  alert("Sent to @" + peerName);
+}
+
+/* ==================== 11. SILENT IN-APP CAMERA (NO VOICE / audio: false) ==================== */
+let camStream = null;
+let camFacingMode = "environment";
+let camTargetMode = "dm"; // 'dm' | 'post' | 'story'
+let camCapturedDataUrl = "";
+
+async function openSilentCamera(targetMode) {
+  camTargetMode = targetMode;
+  camCapturedDataUrl = "";
+  document.getElementById("camSnapPreview").style.display = "none";
+  document.getElementById("camVideo").style.display = "block";
+  document.getElementById("camLiveControls").style.display = "flex";
+  document.getElementById("camConfirmControls").style.display = "none";
+  document.getElementById("camStatusMsg").textContent = "Starting silent camera (no audio)...";
+  document.getElementById("cameraModal").classList.add("open");
+  await startSilentCameraStream();
+}
+
+async function startSilentCameraStream() {
+  stopSilentCameraStream();
+  try {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error("Camera API not supported in this browser");
+    }
+    // Strictly audio: false -> bina voice ke sirf image capture
+    camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: camFacingMode },
+      audio: false
+    });
+    const vid = document.getElementById("camVideo");
+    vid.srcObject = camStream;
+    document.getElementById("camStatusMsg").textContent = "Camera ready • Microphone disabled";
+  } catch (err) {
+    document.getElementById("camStatusMsg").textContent = "Live camera unavailable (" + err.message + "). Gallery button se photo chunein.";
+  }
+}
+
+function stopSilentCameraStream() {
+  if (camStream) {
+    camStream.getTracks().forEach(t => t.stop());
+    camStream = null;
+  }
+}
+
+async function flipCamera() {
+  camFacingMode = camFacingMode === "environment" ? "user" : "environment";
+  await startSilentCameraStream();
+}
+
+async function captureSilentSnap() {
+  const vid = document.getElementById("camVideo");
+  if (!vid || !vid.videoWidth) {
+    alert("Camera ready hone dein ya Gallery se photo chunein.");
+    return;
+  }
+  const canvas = document.createElement("canvas");
+  canvas.width = vid.videoWidth;
+  canvas.height = vid.videoHeight;
+  canvas.getContext("2d").drawImage(vid, 0, 0);
+  const raw = canvas.toDataURL("image/jpeg", 0.85);
+  camCapturedDataUrl = await compressImage(raw, 760, 0.75);
+
+  const prev = document.getElementById("camSnapPreview");
+  prev.src = camCapturedDataUrl;
+  prev.style.display = "block";
+  vid.style.display = "none";
+  document.getElementById("camLiveControls").style.display = "none";
+  document.getElementById("camConfirmControls").style.display = "flex";
+  stopSilentCameraStream();
+}
+
+async function retakeSilentSnap() {
+  camCapturedDataUrl = "";
+  document.getElementById("camSnapPreview").style.display = "none";
+  document.getElementById("camVideo").style.display = "block";
+  document.getElementById("camLiveControls").style.display = "flex";
+  document.getElementById("camConfirmControls").style.display = "none";
+  await startSilentCameraStream();
+}
+
+async function fallbackCamFile(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  camCapturedDataUrl = await compressImage(f, 760, 0.75);
+  confirmSilentSnap();
+}
+
+function confirmSilentSnap() {
+  if (!camCapturedDataUrl) return;
+  const img = camCapturedDataUrl;
+  closeCameraModal();
+
+  if (camTargetMode === "dm") {
+    pendingDmImage = img;
+    showDmImagePreview();
+  } else if (camTargetMode === "post") {
+    postPendingImg = img;
+    showFeedImgPreview();
+  } else if (camTargetMode === "story") {
+    newStoryPendingImg = img;
+    renderNewStoryThumb();
+  }
+}
+
+function closeCameraModal() {
+  stopSilentCameraStream();
+  document.getElementById("cameraModal").classList.remove("open");
+}
+
+/* ==================== 12. PROFILE TAB ==================== */
+function renderProfileScreen() {
+  const box = document.getElementById("appContent");
+  const avatars = ["😊","😎","🌸","🦋","🔥","💫","👑","🎧","🌙","💎"];
+  const friendCount = Object.keys(friendsMap).length;
+
+  box.innerHTML = `
+    <div class="card">
+      <div class="between" style="margin-bottom:12px">
+        <div class="row" style="gap:14px">
+          <div class="avatar" id="profBigAvatar" style="width:62px;height:62px;font-size:32px">${escapeHtml(me.avatar)}</div>
+          <div>
+            <div style="font-size:18px;font-weight:800">@${escapeHtml(me.username)}</div>
+            <div class="row" style="gap:14px;margin-top:4px;font-size:13px">
+              <span><b id="profPostCount">0</b> Posts</span>
+              <span><b>${friendCount}</b> Friends</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub" style="margin-bottom:4px">Select Avatar:</div>
+      <div class="emoji-strip" style="margin-bottom:10px">
+        ${avatars.map(a => `<button type="button" class="e-pill ${me.avatar === a ? "active" : ""}" onclick="setProfileAvatar('${a}',this)">${a}</button>`).join("")}
+      </div>
+
+      <div class="sub">Bio:</div>
+      <textarea id="profBioField" placeholder="Write your bio...">${escapeHtml(me.bio)}</textarea>
+      <div class="row">
+        <button class="btn insta" onclick="saveProfileBio()">Save Profile</button>
+        <span class="sub" id="profSavedTag" style="color:#4ade80"></span>
+      </div>
+    </div>
+
+    <div class="row" style="margin:12px 0">
+      <button class="btn small" id="subTabMyPosts" onclick="showProfileSub('mine')">My Posts</button>
+      <button class="btn secondary small" id="subTabSaved" onclick="showProfileSub('saved')">🔖 Saved Posts</button>
+    </div>
+    <div id="profilePostsContainer"></div>
+  `;
+
+  showProfileSub("mine");
+}
+
+let allPostsCacheForProfile = [];
+function showProfileSub(mode) {
+  document.getElementById("subTabMyPosts").className = mode === "mine" ? "btn small" : "btn secondary small";
+  document.getElementById("subTabSaved").className = mode === "saved" ? "btn small" : "btn secondary small";
+
+  addTabListener(db.ref("posts"), "value", snap => {
+    const all = [];
+    snap.forEach(ch => {
+      const val = ch.val();
+      if (val) all.push({ id: ch.key, ...val });
+    });
+    all.reverse();
+    allPostsCacheForProfile = all;
+
+    const mine = all.filter(p => p.authorUid === me.uid);
+    const cntEl = document.getElementById("profPostCount");
+    if (cntEl) cntEl.textContent = mine.length;
+
+    const container = document.getElementById("profilePostsContainer");
+    if (!container) return;
+
+    const list = mode === "mine" ? mine : all.filter(p => !!savedPostsMap[p.id]);
+    if (!list.length) {
+      container.innerHTML = `<p class="sub">${mode === "mine" ? "Aapne abhi tak koi post nahi ki hai." : "Abhi koi saved post nahi hai."}</p>`;
+      return;
+    }
+    container.innerHTML = list.map(p => renderPostCardHtml(p)).join("");
+  });
+}
+
+async function setProfileAvatar(emoji, btn) {
+  me.avatar = emoji;
+  document.getElementById("profBigAvatar").textContent = emoji;
+  document.querySelectorAll("#appContent .e-pill").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  await db.ref(`users/${me.uid}/profile/avatar`).set(emoji);
+}
+
+async function saveProfileBio() {
+  const bio = document.getElementById("profBioField").value.trim();
+  me.bio = bio;
+  await db.ref(`users/${me.uid}/profile/bio`).set(bio);
+  const tag = document.getElementById("profSavedTag");
+  tag.textContent = "Saved ✓";
+  setTimeout(() => { if (tag) tag.textContent = ""; }, 2000);
+}
+
+renderProducts();
+</script>
+</body>
+</html>
